@@ -1,0 +1,196 @@
+{
+  "name": "Procesamiento Leads Chatbot",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1KfKyrzJA9l52Ja3gygM4Zoi2-D0AK_A1Gyx-abpIp1s",
+          "mode": "list",
+          "cachedResultName": "leads chatbot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1KfKyrzJA9l52Ja3gygM4Zoi2-D0AK_A1Gyx-abpIp1s/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "leads chatbot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1KfKyrzJA9l52Ja3gygM4Zoi2-D0AK_A1Gyx-abpIp1s/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email ": "={{ $('Webhook').first().json.body.email }}",
+            "consulta ": "={{ $('Webhook').first().json.body.consulta }}",
+            "fecha": "={{$now.toISO()}}",
+            "nombre ": "={{ $('Webhook').first().json.body.nombre }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "nombre ",
+              "displayName": "nombre ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email ",
+              "displayName": "email ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "consulta ",
+              "displayName": "consulta ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        368,
+        0
+      ],
+      "id": "fce60099-46f6-4e11-87c2-611a6102969b",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0JRCJrm1F3CjFwKk",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "andrescaraballo51@gmail.com",
+        "toEmail": "enderperes771@gmail.com",
+        "subject": "Nuevo Lead - Chatbot 3CB",
+        "emailFormat": "text",
+        "text": "=Nuevo lead capturado automáticamente:\nEmail: {{ $('Append row in sheet').first().json[\"email \"] }}\nNombre: {{ $('Append row in sheet').first().json[\"nombre \"] }}\nConsulta: {{ $('Append row in sheet').first().json[\"consulta \"] }}\nFecha: {{ $('Append row in sheet').first().json.fecha }}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        640,
+        0
+      ],
+      "id": "1d69f061-3353-4f3b-9271-a5b6e8f91029",
+      "name": "Send email",
+      "webhookId": "0ccee7af-ca43-4696-ba2c-a2bd5dcf72d1",
+      "credentials": {
+        "smtp": {
+          "id": "qUBGbvvdJEDCCpYq",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-capture",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        144,
+        0
+      ],
+      "id": "dcffaf5c-6b21-48ca-9bee-11b350a5f605",
+      "name": "Webhook",
+      "webhookId": "1baca597-6c8b-4d1e-bd0b-7ab35db5868f"
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "localhost:5678",
+            "user-agent": "python-requests/2.32.5",
+            "accept-encoding": "gzip, deflate, zstd",
+            "accept": "*/*",
+            "connection": "keep-alive",
+            "content-length": "240",
+            "content-type": "application/json"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "nombre": "alexander gonzales",
+            "email": "alexandergoz@gmail.com",
+            "consulta": "hola mi nombre es alexander gonzales,mi email es alexandergoz@gmail.com,y quiero saber si Ofrecen envíos internacionales",
+            "fecha": "2025-10-28 14:27:04"
+          },
+          "webhookUrl": "http://localhost:5678/webhook/lead-capture",
+          "executionMode": "production"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "a7114629-fbcd-4f34-8dc7-7c6a7de9aa1c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "61a012d783b0d8f61eafc6e38ddd9e24950be8ac3014a413188e58f854d8371b"
+  },
+  "id": "BxMuIoBi1zLFrKuP",
+  "tags": []
+}

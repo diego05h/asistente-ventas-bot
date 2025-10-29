@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asistente Virtual - 3CB Soluciones</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Header con branding -->
+        <div class="chat-header">
+            <div class="header-content">
+                <img src="/static/logo.svg" alt="3CB Soluciones" class="logo">
+                <div class="header-text">
+                    <h1>🤖 Asistente Virtual 3CB</h1>
+                    <p>Tu asistente inteligente para ventas y soporte</p>
+                    <div class="header-controls">
+                        <select id="languageSelector" class="language-selector">
+                            <option value="es">🇪🇸 Español</option>
+                            <option value="en">🇺🇸 English</option>
+                            <option value="fr">🇫🇷 Français</option>
+                        </select>
+                        <button id="clearHistoryBtn" class="clear-btn" title="Limpiar conversación">
+                            🗑️
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Estado del Sistema RAG -->
+        <div class="system-status" id="systemStatus">
+            <div class="status-indicator available">
+                <i class="status-icon">✅</i>
+                <span class="status-text">Sistema RAG disponible - Respuestas inteligentes activas</span>
+            </div>
+        </div>
+        
+        <!-- Chat area -->
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message welcome-message">
+                ¡Hola! 👋 Soy tu asistente virtual de 3CB Soluciones. 
+                <br><br>
+                Puedo ayudarte con:
+                <ul>
+                    <li>Información sobre nuestros productos y servicios</li>
+                    <li>Planes y precios</li>
+                    <li>Procesos de compra y pagos</li>
+                    <li>Soporte técnico</li>
+                </ul>
+                <br>
+                <strong>¿En qué puedo ayudarte hoy?</strong>
+            </div>
+        </div>
+        
+        <!-- Indicador de escritura -->
+        <div class="typing-indicator" id="typingIndicator" style="display: none;">
+            <div class="typing-dots">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            </div>
+            <span class="typing-text">3CB está escribiendo...</span>
+        </div>
+        
+        <!-- Input area -->
+        <div class="chat-input">
+            <div class="input-container">
+                <input type="text" 
+                       id="messageInput" 
+                       placeholder="Escribe tu pregunta... (ej: ¿Cuál es su horario de atención?)"
+                       autocomplete="off"
+                       maxlength="500">
+                <button id="sendButton" class="send-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="input-footer">
+                <span class="char-counter"><span id="charCount">0</span>/500</span>
+                <span class="typing-hint">Presiona Enter para enviar</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de loading -->
+    <div class="loading-modal" id="loadingModal" style="display: none;">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Conectando con 3CB...</p>
+        </div>
+    </div>
+
+    <script src="/static/js/chat.js"></script>
+</body>
+</html>

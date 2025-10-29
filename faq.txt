@@ -1,0 +1,65 @@
+P: ¿Cuál es el horario de atención?
+R: Nuestro horario es de lunes a viernes de 8:00 am a 5:00 pm.
+
+P: ¿Ofrecen envíos internacionales?
+R: Sí, enviamos a cualquier país de Latinoamérica.
+
+P: ¿Cuál es el producto más vendido?
+R: Nuestro plan premium de asistencia técnica.
+
+P: ¿Cómo puedo contactar soporte?
+R: Puede escribirnos al correo soporte@miempresa.com o al WhatsApp +57 300 0000000.
+
+P: ¿Dónde están ubicados?
+R: Nuestra oficina principal está en Cartagena, pero atendemos pedidos a nivel nacional e internacional.
+
+P: ¿Cuánto tiempo tarda un envío nacional?
+R: Los envíos nacionales tardan entre 2 a 5 días hábiles dependiendo de la ciudad de destino.
+
+P: ¿Aceptan pagos con tarjeta de crédito?
+R: Sí, aceptamos tarjetas de crédito, débito, transferencias bancarias y pagos por plataformas como PayU o MercadoPago.
+
+P: ¿Puedo solicitar una demostración del producto?
+R: Claro, puede agendar una demostración gratuita a través de nuestro sitio web o contactando al equipo comercial.
+
+P: ¿Tienen garantía los productos?
+R: Sí, todos nuestros productos cuentan con una garantía de 12 meses por defectos de fabricación.
+
+P: ¿Cómo puedo hacer seguimiento a mi pedido?
+R: Después de confirmar su compra, recibirá un correo con el número de guía para hacer seguimiento en línea.
+
+P: ¿Puedo actualizar mi plan?
+R: Sí, puede cambiar o actualizar su plan en cualquier momento comunicándose con el área de soporte o ventas.
+
+P: ¿Ofrecen descuentos por volumen?
+R: Sí, ofrecemos descuentos especiales para compras al por mayor o planes empresariales.
+
+P: ¿Cuál es la política de devoluciones?
+R: Aceptamos devoluciones dentro de los primeros 7 días hábiles después de la compra, siempre que el producto esté en su empaque original.
+
+P: ¿Puedo pagar en cuotas?
+R: Sí, puede pagar en cuotas usando tarjeta de crédito o a través de acuerdos con entidades financieras aliadas.
+
+P: ¿Qué diferencia hay entre el plan básico y el plan premium?
+R: El plan básico incluye soporte estándar, mientras que el plan premium ofrece atención prioritaria, actualizaciones exclusivas y asistencia técnica extendida.
+
+P: ¿Dónde puedo ver los términos y condiciones?
+R: Puede consultar los términos y condiciones completos en nuestra página web, en la sección "Políticas de servicio".
+
+P: ¿Qué hago si tengo problemas con mi cuenta?
+R: Puede restablecer su contraseña desde la página de inicio o comunicarse con soporte para recibir ayuda inmediata.
+
+P: ¿Ofrecen capacitación o entrenamiento?
+R: Sí, brindamos capacitaciones personalizadas y en grupo para empresas que adquieran nuestros planes premium o corporativos.
+
+P: ¿Tienen integración con otros sistemas?
+R: Sí, nuestros servicios pueden integrarse con plataformas como Google Sheets, CRMs, y bases de datos PostgreSQL según las necesidades del cliente.
+
+P: ¿Cómo puedo registrarme como cliente?
+R: Solo debe ingresar a nuestra página web, hacer clic en "Registrarse" y completar el formulario con sus datos básicos.
+
+P: ¿Cuál es la política de devoluciones?
+R: Aceptamos devoluciones dentro de los primeros 7 días hábiles después de la compra, siempre que el producto esté en su empaque original y sin uso.
+
+P: ¿Cómo puedo solicitar una devolución?
+R: Para solicitar una devolución, contacte a nuestro equipo de soporte por correo o WhatsApp dentro del período de 7 días hábiles.
